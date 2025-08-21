@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { ArrowRight, Phone, Instagram, MapPin } from "lucide-react";
+
+export default function CourseLanding() {
+  const [dark, setDark] = useState(true);
+  const [showNumber, setShowNumber] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value;
+    const contact = form.contact.value;
+    const message = form.message.value;
+
+    // WhatsApp API link
+    const whatsappNumber = "7744882264";
+    const text = `New Registration%0AName: ${name}%0AContact: ${contact}%0AMessage: ${message}`;
+    const url = `https://wa.me/91${whatsappNumber}?text=${text}`;
+
+    // Open WhatsApp chat
+    window.open(url, "_blank");
+
+    // Save to backend (example with webhook)
+    try {
+      await fetch("https://sheetdb.io/api/v1/your_api_id", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: [{ name, contact, message }],
+        }),
+      });
+    } catch (error) {
+      console.error("Error saving to backend:", error);
+    }
+  };
+
+  return (
+    <div className={dark ? "dark" : ""}>
+      <div className="min-h-screen bg-black text-white dark:bg-black dark:text-white transition-colors duration-300 font-sans">
+        {/* Hero Section */}
+        <section className="relative h-screen flex flex-col items-center justify-center text-center px-6 bg-[url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1920')] bg-cover bg-center">
+          <div className="absolute inset-0 bg-black/70"></div>
+          <div className="relative z-10 max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
+              ADVANCED COLOR GRADING
+            </h1>
+            <p className="mt-4 text-lg text-slate-200">
+              20 Days Mastercourse for <span className="text-indigo-400">Premiere Pro</span>
+            </p>
+            <div className="mt-6 flex gap-4 justify-center">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-white shadow hover:shadow-lg">
+                Enroll Now <ArrowRight size={18} />
+              </a>
+              <button
+                onClick={() => setDark(!dark)}
+                className="p-3 rounded-2xl border border-slate-600 bg-black/40"
+              >
+                {dark ? "Light" : "Dark"}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* About Course */}
